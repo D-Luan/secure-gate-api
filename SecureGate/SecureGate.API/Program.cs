@@ -124,7 +124,7 @@ app.MapGet("/callback", async (HttpContext context, AppDbContext db, IConfigurat
     return Results.Ok(new { Token = jwtToken, Message = "Copy this token and send it in the header of subsequent requests -> Authorization: Bearer <token>" });
 });
 
-app.MapGet("/perfil", (ClaimsPrincipal user) =>
+app.MapGet("/profile", (ClaimsPrincipal user) =>
 {
     var name = user.FindFirst(ClaimTypes.Name)?.Value;
     var role = user.FindFirst(ClaimTypes.Role)?.Value;
